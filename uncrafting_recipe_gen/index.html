@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Generator</title>
+    <title>UnCrafting Recipe Generator | Dewdimpple</title>
+    <meta name="description" content="Generate a Recipe.js file for the UnCrafting Table addon from your Minecraft Bedrock recipes zip.">
     <link rel="icon" type="image/png" href="../images/favicon.png">
     <meta name="theme-color" content="#0b1026">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -25,19 +26,19 @@
 </head>
 <body>
     <div class="left-sidebar-container">
-        <div class="left-sidebar-items ls-item-home" onclick="window.location.href='../index.html'">
-            <p><i class="fa-solid fa-house"></i> Home</p>
-        </div>
-        <div class="left-sidebar-items ls-item-kofi" onclick="window.open('https://ko-fi.com/dewdimpple', '_blank')">
-            <img src="../images/kofilogo.webp" alt="Kofi Logo" style="width: 20px; height: 20px; margin-right: 5px;">Tip Me
-        </div>
+        <a class="left-sidebar-items ls-item-home" href="../">
+            <i class="fa-solid fa-house" aria-hidden="true"></i> Home
+        </a>
+        <a class="left-sidebar-items ls-item-kofi" href="https://ko-fi.com/dewdimpple" target="_blank" rel="noopener">
+            <img src="../images/kofilogo.webp" alt="" style="width: 20px; height: 20px; margin-right: 5px;">Tip Me
+        </a>
     </div>
     <div class="main-container">
         <div class="container">
             <h1>UnCrafting Recipe Generator</h1>
             <p class="subtitle">Generate Recipe.js file for UnCrafting Table Addon. Create a zip using your recipe folder.</p> 
-            <div class="upload-area" id="uploadArea">
-                <span class="upload-icon">📁</span>
+            <div class="upload-area" id="uploadArea" role="button" tabindex="0" aria-label="Choose or drop the recipes zip file to generate a Recipe.js">
+                <span class="upload-icon" aria-hidden="true">📁</span>
                 <div class="upload-text">Drop your recipes zip file here</div>
                 <div class="upload-subtext">or click to browse</div>
                 <input type="file" id="fileInput" accept=".zip" />
@@ -52,9 +53,9 @@
                 <div class="progress-fill" id="progressFill"></div>
             </div>
 
-            <div class="status" id="status"></div>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
 
-            <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 20px;">
+            <div class="button-row">
                 <button class="btn" id="downloadRawBtn" onclick="downloadRawFile()">
                     <i class="fa-solid fa-download"></i> Download Raw recipes.js
                 </button>

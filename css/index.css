@@ -87,6 +87,53 @@ body {
     background: rgba(87, 227, 224, 0.4);
 }
 
+/* ---------- Skip link (visible on keyboard focus only) ---------- */
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -140%);
+    z-index: 200;
+    padding: 10px 18px;
+    background: var(--panel-light);
+    color: var(--text);
+    border: 3px solid var(--panel-border);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-shadow: inset 2px 2px 0 var(--bevel-light), 4px 4px 0 var(--hard-shadow);
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    text-decoration: none;
+    transition: transform 0.18s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: translate(-50%, 0);
+    outline: 3px solid var(--diamond);
+    outline-offset: 2px;
+}
+
+/* ---------- Keyboard focus ---------- */
+
+a:focus-visible,
+button:focus-visible,
+.tool-card:focus-visible,
+.findme-card:focus-visible,    
+[tabindex]:focus-visible {
+    outline: 3px solid var(--diamond);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+:root[data-theme="day"] a:focus-visible,
+:root[data-theme="day"] button:focus-visible,
+:root[data-theme="day"] .tool-card:focus-visible,
+:root[data-theme="day"] .findme-card:focus-visible {
+    outline-color: #0b6d8a;
+}
+
 h1, h2, h3 {
     font-family: var(--font-pixel);
     line-height: 1.5;
@@ -598,7 +645,7 @@ h1, h2, h3 {
 
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 24px;
 }
 
@@ -650,6 +697,28 @@ h1, h2, h3 {
     background: var(--panel-light);
     border: 2px solid var(--panel-border);
     box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Icon colour modifiers (one per tool) */
+
+.tool-icon-paint {
+    background: linear-gradient(180deg, rgba(70, 194, 107, 0.34), rgba(70, 194, 107, 0.16));
+    border-color: rgba(70, 194, 107, 0.65);
+}
+
+.tool-icon-pick {
+    background: linear-gradient(180deg, rgba(246, 196, 69, 0.34), rgba(246, 196, 69, 0.16));
+    border-color: rgba(246, 196, 69, 0.65);
+}
+
+.tool-icon-cube {
+    background: linear-gradient(180deg, rgba(87, 227, 224, 0.32), rgba(87, 227, 224, 0.14));
+    border-color: rgba(87, 227, 224, 0.65);
+}
+
+.tool-icon-doc {
+    background: linear-gradient(180deg, rgba(224, 72, 62, 0.34), rgba(224, 72, 62, 0.16));
+    border-color: rgba(224, 72, 62, 0.65);
 }
 
 .tool-card h3 {
@@ -795,13 +864,49 @@ h1, h2, h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     [data-reveal] {
         opacity: 1;
         transform: none;
         transition: none;
     }
-    .bg-glow, .dot, .mc-block, .cloud, .particles span {
+
+    /* floating voxels, drifting clouds, rising particles, pulsing dot */
+    .bg-glow, .dot, .mc-block, .cloud, .particles span,
+    .float-a, .float-b, .float-c, .c1, .c2, .c3 {
         animation: none !important;
+    }
+
+    .particles span {
+        display: none;
+    }
+
+    /* theme cross-fades, hover lifts and arrow nudges become instant */
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    /* toasts appear/disappear without the slide and fade */
+    .toast {
+        transition: none;
+    }
+
+    .tool-card:hover,
+    .findme-card:hover,
+    .theme-toggle:hover,
+    .nav-cta:hover {
+        transform: none;
+    }
+
+    .tool-card:hover .arrow,
+    .findme-card:hover > .arrow {
+        transform: none;
     }
 }
 

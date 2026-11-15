@@ -9,6 +9,13 @@
     <meta property="og:title" content="Dewdimpple — Minecraft Addon Hub">
     <meta property="og:description" content="Addons, tools and utilities for Minecraft Bedrock, all crafted by Dewdimpple.">
     <meta property="og:type" content="website">
+    <link rel="canonical" href="https://amon28.github.io/dewdimpple_web/">
+    <meta property="og:url" content="https://amon28.github.io/dewdimpple_web/">
+    <meta property="og:image" content="https://amon28.github.io/dewdimpple_web/images/favicon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Dewdimpple — Minecraft Addon Hub">
+    <meta name="twitter:description" content="Addons, tools and utilities for Minecraft Bedrock, all crafted by Dewdimpple.">
+    <meta name="twitter:image" content="https://amon28.github.io/dewdimpple_web/images/favicon.png">
     <link rel="icon" type="image/png" href="./images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +23,8 @@
     <link rel="stylesheet" href="./css/index.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- Sky + world backdrop -->
     <div class="world" aria-hidden="true">
         <div class="sky"></div>
@@ -49,7 +58,7 @@
             <div class="nav-links">
                 <a href="#tools">Tools</a>
                 <a href="#findme">Find Me</a>
-                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle day and night">
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle day and night" aria-pressed="false">
                     <span class="theme-icon">🌙</span>
                 </button>
                 <a href="https://ko-fi.com/dewdimpple" target="_blank" rel="noopener" class="nav-cta">
@@ -59,7 +68,7 @@
         </div>
     </nav>
 
-    <main class="container">
+    <main id="main" class="container" tabindex="-1">
         <!-- Hero -->
         <header class="hero" data-reveal>
             <div class="hero-badge">
@@ -104,6 +113,12 @@
                     <h3>Bedrock Model Viewer</h3>
                     <p>Inspect and view 3D models right in the browser — a handy companion for addon artists and modelers.</p>
                     <span class="tool-link">Open viewer <span class="arrow">→</span></span>
+                </a>
+                <a class="tool-card" href="./pdf_editor/" target="_blank" rel="noopener" data-reveal style="--delay: 270ms">
+                    <div class="tool-icon tool-icon-doc">📄</div>
+                    <h3>PDF Studio</h3>
+                    <p>Edit, sign and annotate PDFs right in your browser — nothing gets uploaded.</p>
+                    <span class="tool-link">Open tool <span class="arrow">→</span></span>
                 </a>
             </div>
         </section>
@@ -153,104 +168,6 @@
         </footer>
     </main>
 
-    <script>
-        (function () {
-            document.getElementById('year').textContent = new Date().getFullYear();
-
-            /* ---------- Theme (day / night) ---------- */
-            var root = document.documentElement;
-            var toggle = document.getElementById('themeToggle');
-            var icon = toggle.querySelector('.theme-icon');
-            var metaTheme = document.querySelector('meta[name="theme-color"]');
-            var THEME_KEY = 'dewdimpple-theme';
-
-            function applyTheme(theme) {
-                root.setAttribute('data-theme', theme);
-                icon.textContent = theme === 'day' ? '☀️' : '🌙';
-                metaTheme.setAttribute('content', theme === 'day' ? '#7ec8f0' : '#0b1026');
-            }
-
-            var saved = null;
-            try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-            applyTheme(saved === 'day' || saved === 'night' ? saved : 'night');
-
-            toggle.addEventListener('click', function () {
-                var next = root.getAttribute('data-theme') === 'day' ? 'night' : 'day';
-                applyTheme(next);
-                try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-            });
-
-            /* ---------- Achievement toasts ---------- */
-            var stack = document.getElementById('toastStack');
-            function achievement(title, sub, icon) {
-                var toast = document.createElement('div');
-                toast.className = 'toast';
-                toast.innerHTML =
-                    '<span class="toast-icon">' + icon + '</span>' +
-                    '<span class="toast-text"><strong>' + title + '</strong><small>' + sub + '</small></span>';
-                stack.appendChild(toast);
-                toast.addEventListener('click', function () { dismiss(toast); });
-                requestAnimationFrame(function () { toast.classList.add('show'); });
-                setTimeout(function () { dismiss(toast); }, 4600);
-                function dismiss(el) {
-                    if (!el.parentNode) return;
-                    el.classList.remove('show');
-                    setTimeout(function () { el.remove(); }, 400);
-                }
-            }
-
-            setTimeout(function () {
-                achievement('Achievement Get!', 'Welcome, Crafter', '⛏');
-            }, 900);
-
-            var toolsUnlocked = false;
-            var toolsObserver = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting && !toolsUnlocked) {
-                        toolsUnlocked = true;
-                        achievement('Achievement Get!', 'Diamonds! You found the Toolbox', '💎');
-                        toolsObserver.disconnect();
-                    }
-                });
-            }, { threshold: 0.4 });
-            var toolsSection = document.getElementById('tools');
-            if (toolsSection) toolsObserver.observe(toolsSection);
-
-            /* ---------- Staggered entrance animations ---------- */
-            var revealObserver = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
-
-            document.querySelectorAll('[data-reveal]').forEach(function (el) {
-                el.style.setProperty('--delay', el.style.getPropertyValue('--delay') || '0ms');
-                revealObserver.observe(el);
-            });
-
-            /* ---------- Cursor-follow glow on tool cards ---------- */
-            document.querySelectorAll('.tool-card').forEach(function (card) {
-                card.addEventListener('pointermove', function (e) {
-                    var rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-                });
-            });
-
-            /* ---------- Smooth anchor scrolling ---------- */
-            document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-                a.addEventListener('click', function (e) {
-                    var target = document.querySelector(a.getAttribute('href'));
-                    if (target) {
-                        e.preventDefault();
-                        target.scrollIntoView({ behavior: 'smooth' });
-                    }
-                });
-            });
-        })();
-    </script>
+    <script src="./javascript/index.js" defer></script>
 </body>
 </html>

@@ -80,6 +80,23 @@ h2.text-center {
     margin: 0 !important;
 }
 
+/* Home / Tip Me are real links (<a class="btn …">) so they behave like
+   buttons but stay keyboard- and middle-click friendly. Keep them looking
+   exactly like the <button> siblings. */
+a.fixed-btn,
+a.fixed-btn:hover,
+a.fixed-btn:focus,
+a.fixed-btn:active {
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    cursor: pointer;
+}
+
+a.fixed-btn img {
+    vertical-align: middle;
+}
+
 /* When the screen width is 800px or smaller, drop out of the page flow
    instead of floating fixed, so the toolbar can't overlap the card */
 @media (max-width: 800px) {
@@ -91,7 +108,8 @@ h2.text-center {
         padding: 10px 10px 0;
     }
 
-    .container-fluid button {
+    .container-fluid button,
+    .container-fluid .fixed-btn {
         margin-right: 5px;
     }
 
@@ -265,7 +283,6 @@ h2.text-center {
 }
 
 /* ---------- Progress bar ---------- */
-
 .progress {
     background: var(--panel-light);
     border: 2px solid var(--panel-border);
@@ -303,6 +320,33 @@ h2.text-center {
     border-radius: 6px;
     font-family: var(--font-mono);
     font-size: 1.05rem;
+}
+
+/* ---------- Inline status / error banner ---------- */
+
+#statusMessage {
+    border: 2px solid var(--panel-border);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    box-shadow: inset 2px 2px 0 var(--bevel-light);
+}
+
+#statusMessage.alert-danger {
+    background: rgba(224, 72, 62, 0.9);
+    color: #fff;
+    border-color: var(--panel-border);
+}
+
+#statusMessage.alert-success {
+    background: rgba(70, 194, 107, 0.9);
+    color: #0d2417;
+    border-color: var(--panel-border);
+}
+
+#outputLabel:focus-visible {
+    outline: 3px solid rgba(87, 227, 224, 0.55);
+    outline-offset: 2px;
 }
 
 /* ---------- Modals ---------- */

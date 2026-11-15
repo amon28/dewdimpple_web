@@ -303,21 +303,41 @@ const progressBar = document.getElementById('progressBar');
 const progressFill = document.getElementById('progressFill');
 const fileInfo = document.getElementById('fileInfo');
 
+// Accessibility attributes for the upload area (only if not already in the HTML)
+if (!uploadArea.hasAttribute('role')) uploadArea.setAttribute('role', 'button');
+if (!uploadArea.hasAttribute('tabindex')) uploadArea.setAttribute('tabindex', '0');
+if (!uploadArea.hasAttribute('aria-label')) uploadArea.setAttribute('aria-label', 'Upload recipes zip file');
+
 // Drag and drop handlers
 uploadArea.addEventListener('click', () => fileInput.click());
 uploadArea.addEventListener('dragover', (e) => {
     e.preventDefault();
     uploadArea.classList.add('dragover');
 });
-uploadArea.addEventListener('dragleave', () => {
+uploadArea.addEventListener('dragleave', (e) => {
+    // Ignore dragleave events fired when moving between children of the drop zone
+    const next = e.relatedTarget;
+    if (next && uploadArea.contains(next)) return;
     uploadArea.classList.remove('dragover');
 });
 uploadArea.addEventListener('drop', (e) => {
     e.preventDefault();
     uploadArea.classList.remove('dragover');
-    const files = e.dataTransfer.files;
-    if (files.length > 0) {
-        handleFile(files[0]);
+    const files = e.dataTransfer && e.dataTransfer.files;
+    if (!files || files.length === 0) return;
+    const file = files[0];
+    if (!isZipFile(file)) {
+        showStatus(`"${file.name}" is not a ZIP file. Please drop a .zip file containing recipe JSON files.`, 'error');
+        return;
+    }
+    handleFile(file);
+});
+
+// Keyboard access for the upload area
+uploadArea.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        if (e.key !== 'Enter') e.preventDefault();
+        fileInput.click();
     }
 });
 
@@ -327,8 +347,12 @@ fileInput.addEventListener('change', (e) => {
     }
 });
 
+function isZipFile(file) {
+    return !!file && typeof file.name === 'string' && /\.zip$/i.test(file.name);
+}
+
 function handleFile(file) {
-    if (!file.name.endsWith('.zip')) {
+    if (!isZipFile(file)) {
         showStatus('Please select a ZIP file containing recipe JSON files.', 'error');
         return;
     }
@@ -354,8 +378,16 @@ async function processFile() {
         showStatus('Reading ZIP file...', 'info');
         setProgress(10);
         
-        const zip = new JSZip();
-        const zipContent = await zip.loadAsync(currentFile);
+        let zipContent;
+        try {
+            const zip = new JSZip();
+            zipContent = await zip.loadAsync(currentFile);
+        } catch (zipError) {
+            console.error(zipError);
+            showProgress(false);
+            showStatus(`❌ Could not read "${currentFile.name}": ${zipError && zipError.message ? zipError.message : 'the file is corrupt or is not a valid ZIP archive.'}`, 'error');
+            return;
+        }
         
         showStatus('Processing recipe files...', 'info');
         setProgress(30);
@@ -606,7 +638,7 @@ function downloadFile() {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
     
     // Show additional instructions for Windows users
     setTimeout(() => {
@@ -688,7 +720,7 @@ export { recipeList };
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
 
     setTimeout(() => {
         showStatus('💡 Raw recipes.js downloaded.', 'info');
