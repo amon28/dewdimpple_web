@@ -1,5 +1,30 @@
-import { downscaleImage } from './utils/processImage.js';
+import { downscaleImage, squareSource } from './utils/processImage.js';
 import './utils/design.js';
+
+// Turn whatever the user typed into a valid JavaScript identifier, in camelCase.
+// "My cool paint!" -> "myCoolPaint", "123" -> "paint123", "" -> "yourUniquePaintName".
+function toIdentifier(raw) {
+  const words = String(raw == null ? "" : raw)
+    .trim()
+    .split(/[^A-Za-z0-9]+/)
+    .filter(function (word) {
+      return word.length > 0;
+    });
+
+  if (words.length === 0) return "yourUniquePaintName";
+
+  let name = "";
+  words.forEach(function (word, index) {
+    const first = word.charAt(0);
+    const rest = word.slice(1);
+    name += index === 0 ? first.toLowerCase() + rest : first.toUpperCase() + rest;
+  });
+
+  // An identifier can't start with a digit.
+  if (/^[0-9]/.test(name)) name = "paint" + name;
+
+  return name || "yourUniquePaintName";
+}
 
 document.addEventListener("DOMContentLoaded", function () {
   const imageUpload = document.getElementById("imageUpload");
@@ -14,6 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const generatePaintBtn = document.getElementById("generatePaint");
   const outputLabel = document.getElementById("outputLabel");
   const copyButton = document.getElementById("copyButton");
+  const downloadButton = document.getElementById("downloadButton");
   const clearButton = document.getElementById("clearButton");
   const actionButtons = document.getElementById("actionButtons");
   const imageComparison = document.getElementById("imageComparison");
@@ -23,6 +49,31 @@ document.addEventListener("DOMContentLoaded", function () {
   // New dropdowns for size and algorithm
   const sizeSelector = document.getElementById("sizeSelector");
   const resizeAlgorithm = document.getElementById("resizeAlgorithm");
+
+  // Paint function name + how non-square images are fitted
+  const paintNameInput = document.getElementById("paintName");
+  const paintNameHelp = document.getElementById("paintNameHelp");
+  const fitMode = document.getElementById("fitMode");
+
+  /* ---------------- paint name ---------------- */
+
+  // The identifier the generated file will export.
+  function currentPaintName() {
+    return toIdentifier(paintNameInput ? paintNameInput.value : "");
+  }
+
+  function updatePaintNameHelp() {
+    if (!paintNameHelp) return;
+    paintNameHelp.textContent = "Exported as ";
+    const code = document.createElement("code");
+    code.textContent = currentPaintName() + "()";
+    paintNameHelp.appendChild(code);
+  }
+
+  if (paintNameInput) {
+    paintNameInput.addEventListener("input", updatePaintNameHelp);
+  }
+  updatePaintNameHelp();
 
   // The image currently loaded, as something usable in img.src (blob:, data: or http(s)).
   let imageSource = null;
@@ -273,8 +324,13 @@ document.addEventListener("DOMContentLoaded", function () {
         // Get target size from dropdown (e.g., 16 or 32)
         const targetSize = parseInt(sizeSelector.value, 10);
 
+        // Non-square images are cropped / padded / stretched into a square
+        // first, so the pixels are never squashed out of shape.
+        const mode = fitMode ? fitMode.value : "stretch";
+        const squareImg = squareSource(img, mode);
+
         // Use the iterative algorithm to downscale the image
-        const downscaledCanvas = downscaleImage(img, targetSize, targetSize, resizeAlgorithm.value);
+        const downscaledCanvas = downscaleImage(squareImg, targetSize, targetSize, resizeAlgorithm.value);
 
         // For preview, create a larger version while keeping pixelation
         const scaleFactor = 10; // adjust preview size if needed
@@ -321,7 +377,7 @@ document.addEventListener("DOMContentLoaded", function () {
         pixelArray.forEach(row => row.reverse());
 
         // Format output as a JavaScript array with resolution and return value
-        let outputStr = "export function yourUniquePaintName() {\n";
+        let outputStr = "export function " + currentPaintName() + "() {\n";
         outputStr += "  const resolution = " + targetSize + ";\n";
         outputStr += "  const customImage = [\n";
         pixelArray.forEach(row => {
@@ -411,6 +467,27 @@ document.addEventListener("DOMContentLoaded", function () {
     imageUrlInput.value = "";
     resetLoadedImage();
     clearStatus();
+  });
+
+  /* ---------------- download the generated file ---------------- */
+
+  downloadButton.addEventListener("click", function () {
+    const text = outputLabel.textContent || "";
+    if (!text.trim()) return; // nothing generated yet: do nothing
+
+    const blob = new Blob([text], { type: "text/javascript" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = currentPaintName() + ".js";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    // Give the browser a moment to start the download before the URL goes away.
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
   });
 
   /* ---------------- modals ---------------- */

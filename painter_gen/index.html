@@ -113,6 +113,23 @@
         </div>
       </div>
 
+      <!-- Paint function name and how non-square images are handled -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="paintName" class="form-label">Paint Function Name</label>
+          <input class="form-control" type="text" id="paintName" placeholder="myPaint" autocomplete="off" spellcheck="false" aria-describedby="paintNameHelp">
+          <div class="form-text" id="paintNameHelp">Exported as <code>yourUniquePaintName()</code></div>
+        </div>
+        <div class="col-md-6">
+          <label for="fitMode" class="form-label">Non-square Images</label>
+          <select class="form-select" id="fitMode">
+            <option value="stretch">Stretch to square</option>
+            <option value="crop" selected>Crop to center square</option>
+            <option value="pad">Fit with transparent padding</option>
+          </select>
+        </div>
+      </div>
+
       <!-- Generate Paint Button -->
       <div class="text-center mb-3">
         <button class="btn btn-primary" id="generatePaint" type="button" disabled>
@@ -124,6 +141,9 @@
       <div id="actionButtons" class="text-center mb-3" style="display: none;">
         <button class="btn btn-success me-2" id="copyButton" type="button">
           <i class="fas fa-copy" aria-hidden="true"></i> Copy to Clipboard
+        </button>
+        <button class="btn btn-primary me-2" id="downloadButton" type="button">
+          <i class="fas fa-download" aria-hidden="true"></i> Download .js
         </button>
         <button class="btn btn-danger" id="clearButton" type="button">
           <i class="fas fa-trash-alt" aria-hidden="true"></i> Clear
