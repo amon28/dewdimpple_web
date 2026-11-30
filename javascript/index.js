@@ -23,8 +23,9 @@
 
     function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
-        icon.textContent = theme === 'day' ? '☀️' : '🌙';
-        metaTheme.setAttribute('content', theme === 'day' ? '#7ec8f0' : '#0b1026');
+        icon.textContent = theme === 'day' ? '☀' : '☾';
+        metaTheme.setAttribute('content', theme === 'day' ? '#f3f2ed' : '#0c0c0e');
+        toggle.setAttribute('aria-label', theme === 'day' ? 'Switch to dark mode' : 'Switch to light mode');
         /* aria-pressed reflects day mode (pressed = day) */
         toggle.setAttribute('aria-pressed', theme === 'day' ? 'true' : 'false');
     }
@@ -130,13 +131,59 @@
     if (!revealObserver) revealAll();
 
     /* ---------- Cursor-follow glow on tool cards ---------- */
-    document.querySelectorAll('.tool-card').forEach(function (card) {
+    document.querySelectorAll('.card').forEach(function (card) {
         card.addEventListener('pointermove', function (e) {
             var rect = card.getBoundingClientRect();
             card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
             card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
         });
     });
+
+    /* ---------- Painter Gen card: 16x16 pixel art that repaints itself ---------- */
+    var canvas = document.getElementById('paintCanvas');
+    if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        /* a tiny flower on grass, 16x16; . = sky */
+        var art = [
+            '................','................','......rr........','.....rYYr.......',
+            '......rr........','.......g........','.......g..g.....','....g..g.g......',
+            '.....g.gg.......','......gg........','GGGGGGGGGGGGGGGG','GgGGGgGGGGgGGgGG',
+            'DDDdDDDDDDdDDDDD','DdDDDDdDDDDDDdDD','DDDDdDDDDdDDDDDD','DDdDDDDDDDDDdDDD'
+        ];
+        var pal = { '.': '#9fd6f5', r: '#e0483e', Y: '#f6c445', g: '#3f9a24', G: '#7bd35a', D: '#8a5a34', d: '#6b4426' };
+        var cells = [];
+        for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++) cells.push([x, y]);
+        function draw(n) {
+            ctx.fillStyle = '#1b1b1f';
+            ctx.fillRect(0, 0, 16, 16);
+            for (var i = 0; i < n; i++) {
+                var c = cells[i];
+                ctx.fillStyle = pal[art[c[1]][c[0]]];
+                ctx.fillRect(c[0], c[1], 1, 1);
+            }
+        }
+        if (reduceMotion) {
+            draw(cells.length);
+        } else {
+            var shown = 0;
+            var paint = function () {
+                shown = Math.min(cells.length, shown + 6);
+                draw(shown);
+                if (shown < cells.length) setTimeout(paint, 30);
+            };
+            var start = function () { shown = 0; paint(); };
+            draw(cells.length); shown = cells.length; /* full picture until it scrolls into view */
+            if (canObserve) {
+                var po = new IntersectionObserver(function (es) {
+                    if (es[0].isIntersecting) { start(); po.disconnect(); }
+                }, { threshold: 0.4 });
+                po.observe(canvas);
+            } else { start(); }
+            canvas.closest('.card').addEventListener('pointerenter', function () {
+                if (shown >= cells.length) start();
+            });
+        }
+    }
 
     /* ---------- Anchor scrolling ---------- */
     var scrollBehavior = reduceMotion ? 'auto' : 'smooth';

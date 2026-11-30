@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dewdimpple — Minecraft Addon Hub</title>
     <meta name="description" content="Dewdimpple's hub for Minecraft Bedrock addons and tools: Painter Gen, UnCrafting Recipe Generator, Bedrock Model Viewer and more.">
-    <meta name="theme-color" content="#0b1026">
+    <meta name="theme-color" content="#0c0c0e">
     <meta property="og:title" content="Dewdimpple — Minecraft Addon Hub">
     <meta property="og:description" content="Addons, tools and utilities for Minecraft Bedrock, all crafted by Dewdimpple.">
     <meta property="og:type" content="website">
@@ -19,152 +19,132 @@
     <link rel="icon" type="image/png" href="./images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/index.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- Sky + world backdrop -->
-    <div class="world" aria-hidden="true">
-        <div class="sky"></div>
-        <div class="stars"></div>
-        <div class="sun-moon"></div>
-        <div class="clouds">
-            <span class="cloud c1"></span>
-            <span class="cloud c2"></span>
-            <span class="cloud c3"></span>
-        </div>
-        <div class="skyline"></div>
-    </div>
-
-    <!-- Floating voxels -->
-    <div class="voxels" aria-hidden="true">
-        <div class="mc-block grass float-a" style="top:14%; left:6%;"></div>
-        <div class="mc-block diamond float-b" style="top:60%; left:3%;"></div>
-        <div class="mc-block gold float-c" style="top:20%; right:7%;"></div>
-        <div class="mc-block stone float-a" style="top:66%; right:5%;"></div>
-    </div>
-
-    <!-- Achievement toasts -->
+    <div class="grid-bg" aria-hidden="true"></div>
     <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
 
     <nav class="nav">
         <div class="nav-inner">
-            <a class="brand" href="./index.html">
-                <span class="brand-mark">⛏</span>
+            <a class="brand" href="./index.html" aria-label="Dewdimpple home">
+                <span class="brand-mark" aria-hidden="true"></span>
                 <span class="brand-text">dewdimpple</span>
             </a>
             <div class="nav-links">
                 <a href="#tools">Tools</a>
-                <a href="#findme">Find Me</a>
-                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle day and night" aria-pressed="false">
-                    <span class="theme-icon">🌙</span>
+                <a href="#findme">Find me</a>
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☾</span>
                 </button>
-                <a href="https://ko-fi.com/dewdimpple" target="_blank" rel="noopener" class="nav-cta">
-                    <img src="./images/kofilogo.webp" alt="" class="platform-logo"> Support
-                </a>
+                <a href="https://ko-fi.com/dewdimpple" target="_blank" rel="noopener" class="nav-cta">Support ↗</a>
             </div>
         </div>
     </nav>
 
     <main id="main" class="container" tabindex="-1">
-        <!-- Hero -->
-        <header class="hero" data-reveal>
-            <div class="hero-badge">
-                <span class="dot"></span> Minecraft Bedrock &middot; Addons &amp; Tools
+        <header class="hero">
+            <div class="hero-copy" data-reveal>
+                <p class="status"><span class="dot"></span> MINECRAFT BEDROCK · ADDONS &amp; TOOLS</p>
+                <h1>Small tools for people who build blocky worlds.</h1>
+                <p class="hero-sub">I'm <strong>Dewdimpple</strong>. I make Bedrock addons, and the browser tools I wish I'd had while making them. They all run on your device, so nothing gets uploaded.</p>
+                <div class="hero-actions">
+                    <a href="#tools" class="btn btn-primary">Open the tools</a>
+                    <a href="https://www.curseforge.com/members/amon28/projects" target="_blank" rel="noopener" class="btn btn-ghost">Browse addons ↗</a>
+                </div>
             </div>
-            <h1 class="hero-title">
-                Crafting the blocky world,<br>
-                <span class="gradient-text">one addon at a time.</span>
-            </h1>
-            <p class="hero-sub">
-                Hi, I'm <strong>Dewdimpple</strong>. I build addons, tools, and
-                utilities for Minecraft Bedrock — and I keep all my work right here.
-            </p>
-            <div class="hero-actions">
-                <a href="#tools" class="btn btn-primary">Explore Tools ↓</a>
-                <a href="https://www.curseforge.com/members/amon28/projects" target="_blank" rel="noopener" class="btn btn-ghost">View Addons</a>
-            </div>
-            <div class="particles">
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
+            <div class="hero-art" aria-hidden="true">
+                <div class="iso">
+                    <div class="block">
+                        <i class="face top"></i><i class="face bottom"></i><i class="face side f1"></i><i class="face side f2"></i><i class="face side f3"></i><i class="face side f4"></i>
+                    </div>
+                </div>
+                <span class="hero-label">grass_block.geo.json</span>
             </div>
         </header>
 
-        <!-- Tools -->
-        <section id="tools" class="section">
-            <h2 class="section-title" data-reveal><span class="section-tag">Crafting Table</span> My Tools</h2>
-            <div class="tools-grid">
-                <a class="tool-card" href="./painter_gen/" target="_blank" rel="noopener" data-reveal>
-                    <div class="tool-icon tool-icon-paint">🎨</div>
-                    <h3>Painter Gen</h3>
-                    <p>Generate painter scripts from images for Minecraft Bedrock. Drop in a picture and get the code to recreate it in-game.</p>
-                    <span class="tool-link">Open tool <span class="arrow">→</span></span>
+        <section id="tools" class="section" aria-labelledby="tools-title">
+            <div class="section-head" data-reveal>
+                <span class="section-tag">01 / TOOLS</span>
+                <h2 id="tools-title">The crafting table</h2>
+            </div>
+
+            <div class="bento">
+                <a class="card card-wide" href="./painter_gen/" data-reveal>
+                    <div class="card-visual visual-paint" aria-hidden="true"><canvas id="paintCanvas" width="16" height="16"></canvas></div>
+                    <div class="card-body">
+                        <span class="chip">IMAGE → SCRIPT</span>
+                        <h3>Painter Gen</h3>
+                        <p>Drop in a picture and get the painter script that recreates it in-game. Crop, pad or stretch it, then download the .js.</p>
+                        <span class="card-link">Open tool <span class="arrow">→</span></span>
+                    </div>
                 </a>
-                <a class="tool-card" href="./uncrafting_recipe_gen/" target="_blank" rel="noopener" data-reveal style="--delay: 90ms">
-                    <div class="tool-icon tool-icon-pick">⛏️</div>
-                    <h3>UnCrafting Recipe Generator</h3>
-                    <p>Drop in your recipe zip file and generate a Recipe.js file for the UnCrafting Table addon, ready to use.</p>
-                    <span class="tool-link">Open tool <span class="arrow">→</span></span>
+
+                <a class="card" href="./uncrafting_recipe_gen/" data-reveal style="--delay:80ms">
+                    <div class="card-visual visual-craft" aria-hidden="true">
+                        <div class="craft-grid"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i></div>
+                        <span class="craft-arrow">→</span>
+                        <div class="craft-out"></div>
+                    </div>
+                    <div class="card-body">
+                        <span class="chip">ZIP → RECIPES</span>
+                        <h3>UnCrafting Recipes</h3>
+                        <p>Turn a recipe zip into a ready Recipe.js for the UnCrafting Table addon.</p>
+                        <span class="card-link">Open tool <span class="arrow">→</span></span>
+                    </div>
                 </a>
-                <a class="tool-card" href="./model_viewer/" target="_blank" rel="noopener" data-reveal style="--delay: 180ms">
-                    <div class="tool-icon tool-icon-cube">🧊</div>
-                    <h3>Bedrock Model Viewer</h3>
-                    <p>Inspect and view 3D models right in the browser — a handy companion for addon artists and modelers.</p>
-                    <span class="tool-link">Open viewer <span class="arrow">→</span></span>
+
+                <a class="card" href="./model_viewer/" data-reveal style="--delay:160ms">
+                    <div class="card-visual visual-model" aria-hidden="true">
+                        <div class="wire-scene"><div class="wire"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    </div>
+                    <div class="card-body">
+                        <span class="chip">GEO + TEXTURE</span>
+                        <h3>Model Viewer</h3>
+                        <p>Inspect Bedrock entity models, textures and packs right in the browser.</p>
+                        <span class="card-link">Open viewer <span class="arrow">→</span></span>
+                    </div>
                 </a>
-                <a class="tool-card" href="./pdf_editor/" target="_blank" rel="noopener" data-reveal style="--delay: 270ms">
-                    <div class="tool-icon tool-icon-doc">📄</div>
-                    <h3>PDF Studio</h3>
-                    <p>Edit, sign and annotate PDFs right in your browser — nothing gets uploaded.</p>
-                    <span class="tool-link">Open tool <span class="arrow">→</span></span>
+
+                <a class="card card-wide" href="./pdf_editor/" data-reveal style="--delay:240ms">
+                    <div class="card-visual visual-doc" aria-hidden="true">
+                        <div class="doc">
+                            <i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:55%"></i>
+                            <span class="sig">Dewdimpple</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="chip">PDF · OFFLINE</span>
+                        <h3>PDF Studio</h3>
+                        <p>Edit, sign and annotate PDFs without sending them anywhere. A side quest, but a useful one.</p>
+                        <span class="card-link">Open tool <span class="arrow">→</span></span>
+                    </div>
                 </a>
             </div>
         </section>
 
-        <!-- Find me -->
-        <section id="findme" class="section">
-            <h2 class="section-title" data-reveal><span class="section-tag">Multiplayer</span> Find Me</h2>
-            <div class="findme-grid">
-                <a class="findme-card" href="https://www.curseforge.com/members/amon28/projects" target="_blank" rel="noopener" data-reveal>
-                    <span class="slot"><img src="./images/curseforge-logo.webp" alt="CurseForge" class="platform-logo lg"></span>
-                    <div>
-                        <h3>CurseForge</h3>
-                        <p>All my published addons</p>
-                    </div>
-                    <span class="arrow">→</span>
-                </a>
-                <a class="findme-card" href="https://mcpedl.com/user/amon28/" target="_blank" rel="noopener" data-reveal style="--delay: 90ms">
-                    <span class="slot"><img src="./images/mcpedl-logo.png" alt="MCPEDL" class="platform-logo lg"></span>
-                    <div>
-                        <h3>MCPEDL</h3>
-                        <p>Downloads &amp; previews</p>
-                    </div>
-                    <span class="arrow">→</span>
-                </a>
-                <a class="findme-card" href="https://x.com/Dewdimpple" target="_blank" rel="noopener" data-reveal style="--delay: 180ms">
-                    <span class="slot"><img src="./images/twitter-logo.png" alt="X" class="platform-logo lg"></span>
-                    <div>
-                        <h3>X / Twitter</h3>
-                        <p>Updates &amp; behind the scenes</p>
-                    </div>
-                    <span class="arrow">→</span>
-                </a>
-                <a class="findme-card" href="https://ko-fi.com/dewdimpple" target="_blank" rel="noopener" data-reveal style="--delay: 270ms">
-                    <span class="slot"><img src="./images/kofilogo.webp" alt="Ko-fi" class="platform-logo lg"></span>
-                    <div>
-                        <h3>Ko-fi</h3>
-                        <p>Buy me a coffee ☕</p>
-                    </div>
-                    <span class="arrow">→</span>
-                </a>
+        <section id="findme" class="section" aria-labelledby="findme-title">
+            <div class="section-head" data-reveal>
+                <span class="section-tag">02 / ELSEWHERE</span>
+                <h2 id="findme-title">Find me</h2>
             </div>
+            <ul class="links" data-reveal>
+                <li><a href="https://www.curseforge.com/members/amon28/projects" target="_blank" rel="noopener">
+                    <img src="./images/curseforge-logo.webp" alt="" width="28" height="28"><span class="l-name">CurseForge</span><span class="l-desc">All published addons</span><span class="arrow">↗</span></a></li>
+                <li><a href="https://mcpedl.com/user/amon28/" target="_blank" rel="noopener">
+                    <img src="./images/mcpedl-logo.png" alt="" width="28" height="28"><span class="l-name">MCPEDL</span><span class="l-desc">Downloads &amp; previews</span><span class="arrow">↗</span></a></li>
+                <li><a href="https://x.com/Dewdimpple" target="_blank" rel="noopener">
+                    <img src="./images/twitter-logo.png" alt="" width="28" height="28"><span class="l-name">X</span><span class="l-desc">Updates &amp; behind the scenes</span><span class="arrow">↗</span></a></li>
+                <li><a href="https://ko-fi.com/dewdimpple" target="_blank" rel="noopener">
+                    <img src="./images/kofilogo.webp" alt="" width="28" height="28"><span class="l-name">Ko-fi</span><span class="l-desc">Buy me a coffee</span><span class="arrow">↗</span></a></li>
+            </ul>
         </section>
 
-        <footer class="footer" data-reveal>
-            <div class="footer-strip" aria-hidden="true"></div>
-            <p>© <span id="year"></span> Dewdimpple · Crafted with ❤️ for the Minecraft community</p>
+        <footer class="footer">
+            <span>© <span id="year"></span> Dewdimpple</span>
+            <span class="footer-dim">Not affiliated with Mojang or Microsoft.</span>
         </footer>
     </main>
 
