@@ -8,21 +8,23 @@
 @font-face { font-family:'Pacifico'; src:url('fonts/Pacifico-Regular.ttf'); }
 
 :root {
-  --bg: #eef0f4;
-  --panel: #ffffff;
-  --border: #e3e6ec;
-  --border-strong: #d2d7e0;
-  --text: #1f2430;
-  --muted: #6b7280;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef2ff;
-  --danger: #dc2626;
-  --danger-soft: #fee2e2;
-  --ok: #16a34a;
-  --radius: 10px;
-  --shadow: 0 1px 3px rgba(16,24,40,.08), 0 1px 2px rgba(16,24,40,.05);
-  --shadow-lg: 0 12px 32px rgba(16,24,40,.18);
+  --bg: #0c0c0e;
+  --panel: #141417;
+  --panel-2: #1b1b1f;
+  --accent-ink: #0c1a07;
+  --border: #26262b;
+  --border-strong: #34343a;
+  --text: #f2f1ec;
+  --muted: #9b9aa3;
+  --accent: #7bd35a;
+  --accent-hover: #8fe06f;
+  --accent-soft: rgba(123,211,90,.14);
+  --danger: #e5555f;
+  --danger-soft: rgba(229,85,95,.16);
+  --ok: #7bd35a;
+  --radius: 12px;
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 20px -12px rgba(0,0,0,.7);
+  --shadow-lg: 0 20px 48px -12px rgba(0,0,0,.75);
   --topbar-h: 52px;
   --status-h: 26px;
   --rail-w: 52px;
@@ -34,7 +36,7 @@
 html, body { height: 100%; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 13px;
   color: var(--text);
   background: var(--bg);
@@ -85,7 +87,7 @@ input, select { font-family: inherit; font-size: 12.5px; }
   transition: background .12s, border-color .12s, color .12s;
   white-space: nowrap;
 }
-.tb-btn:hover { background: var(--accent-soft); border-color: #c7d2fe; }
+.tb-btn:hover { background: var(--accent-soft); border-color: rgba(123,211,90,.45); }
 .tb-btn:active { transform: translateY(1px); }
 .tb-btn.icon { width: 34px; padding: 0; justify-content: center; }
 .tb-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -95,13 +97,13 @@ input, select { font-family: inherit; font-size: 12.5px; }
 .tb-btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   font-weight: 600;
   padding: 0 16px;
   height: 36px;
 }
 .tb-btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.tb-btn.primary:disabled { background: #a5a3ea; border-color: #a5a3ea; }
+.tb-btn.primary:disabled { background: #34472c; border-color: #34472c; color: #8fa386; }
 
 .export-wrap { position: relative; flex: 0 0 auto; }
 
@@ -121,8 +123,9 @@ input, select { font-family: inherit; font-size: 12.5px; }
   border: 1px solid var(--border);
   border-radius: 7px;
   outline: none;
+  background: var(--panel-2); color: var(--text);
 }
-#pageInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,70,229,.15); }
+#pageInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123,211,90,.15); }
 #pageCountLabel { color: var(--muted); font-size: 12.5px; margin: 0 2px; }
 
 #zoomSelect {
@@ -171,8 +174,8 @@ input, select { font-family: inherit; font-size: 12.5px; }
 }
 .tool-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tool-btn:hover { background: var(--accent-soft); color: var(--accent); }
-.tool-btn.active { background: var(--accent); color: #fff; }
-.tool-btn.active:hover { color: #fff; }
+.tool-btn.active { background: var(--accent); color: var(--accent-ink); }
+.tool-btn.active:hover { color: var(--accent-ink); }
 
 /* ---------- thumbnails ---------- */
 #thumbsPanel {
@@ -206,9 +209,9 @@ input, select { font-family: inherit; font-size: 12.5px; }
   font-size: 13px;
 }
 .mini-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.mini-btn:hover { background: var(--accent-soft); border-color: #c7d2fe; color: var(--accent); }
-.mini-btn.danger:hover { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
-.mini-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mini-btn:hover { background: var(--accent-soft); border-color: rgba(123,211,90,.45); color: var(--accent); }
+.mini-btn.danger:hover { background: var(--danger-soft); border-color: rgba(229,85,95,.45); color: var(--danger); }
+.mini-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 #thumbList { flex: 1 1 auto; overflow-y: auto; padding: 12px 12px 20px; scrollbar-width: thin; }
 .thumb {
@@ -223,7 +226,7 @@ input, select { font-family: inherit; font-size: 12.5px; }
   transition: border-color .12s, box-shadow .12s;
 }
 .thumb:hover { box-shadow: 0 2px 6px rgba(16,24,40,.14); }
-.thumb.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,70,229,.2); }
+.thumb.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123,211,90,.2); }
 .thumb canvas { display: block; width: 100%; height: auto; }
 .thumb-num {
   position: absolute; bottom: 5px; right: 6px;
@@ -243,7 +246,7 @@ input, select { font-family: inherit; font-size: 12.5px; }
   overflow: auto;
   touch-action: none; /* we own all touch gestures here (pan tool + pinch-zoom) */
   background:
-    radial-gradient(circle at 1px 1px, rgba(15,23,42,.05) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0) 0 0 / 22px 22px,
     var(--bg);
   scrollbar-width: thin;
 }
@@ -265,7 +268,7 @@ input, select { font-family: inherit; font-size: 12.5px; }
   border-radius: 2px;
   line-height: 0;
 }
-#pdfCanvas { position: absolute; inset: 0; background: #fff; }
+#pdfCanvas { position: absolute; inset: 0; background: #fff; } /* paper */
 #overlayCanvas { position: relative; }
 
 /* ---------- empty state ---------- */
@@ -344,7 +347,7 @@ input, select { font-family: inherit; font-size: 12.5px; }
   background: var(--panel);
   color: var(--text);
 }
-.field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,70,229,.13); }
+.field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123,211,90,.13); }
 
 .range-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .range-row input {
@@ -370,7 +373,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; ma
   background: var(--panel);
   cursor: pointer;
 }
-.color-field:hover { border-color: #c7d2fe; }
+.color-field:hover { border-color: rgba(123,211,90,.45); }
 .color-field input[type="color"] {
   width: 30px; height: 30px;
   border: none; border-radius: 7px;
@@ -420,7 +423,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; ma
   transition: background .12s, border-color .12s;
 }
 .btn:hover { background: var(--bg); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .btn.primary:hover { background: var(--accent-hover); }
 .btn.ghost { background: transparent; }
 .btn.ghost:hover { background: var(--bg); }
@@ -430,7 +433,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; ma
 /* ===================== DRAG OVERLAY ===================== */
 #dropOverlay {
   position: fixed; inset: 0;
-  background: rgba(79,70,229,.12);
+  background: rgba(123,211,90,.12);
   backdrop-filter: blur(2px);
   z-index: 100;
   display: flex; align-items: center; justify-content: center;
@@ -452,7 +455,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; ma
 /* ===================== MODAL ===================== */
 .modal-backdrop {
   position: fixed; inset: 0;
-  background: rgba(15,23,42,.45);
+  background: rgba(0,0,0,.6);
   backdrop-filter: blur(3px);
   z-index: 200;
   display: flex; align-items: center; justify-content: center;
@@ -522,7 +525,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; ma
   font-size: 15px;
   outline: none;
 }
-.sig-type-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,70,229,.13); }
+.sig-type-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123,211,90,.13); }
 .sig-type-canvas {
   width: 100%; height: 90px;
   border: 1px dashed var(--border-strong);
@@ -603,8 +606,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; ma
 /* spinner for save */
 .spinner {
   width: 14px; height: 14px;
-  border: 2px solid rgba(255,255,255,.35);
-  border-top-color: #fff;
+  border: 2px solid rgba(12,26,7,.3);
+  border-top-color: var(--accent-ink);
   border-radius: 50%;
   animation: spin .7s linear infinite;
 }
@@ -689,7 +692,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; ma
 .sel-bar button.danger:hover { background: var(--danger); }
 .drawer-backdrop {
   position: fixed; inset: 0;
-  background: rgba(15,23,42,.45);
+  background: rgba(0,0,0,.6);
   z-index: 90;
 }
 /* touch drawing must not scroll/zoom the page */
@@ -831,3 +834,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; ma
     #pageInput { width: 34px; }
   }
 }
+
+/* ---- Dewdimpple dark reskin extras ---- */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.thumb, #sigCanvas, .sig-type-canvas, #sigUploadPreview { color-scheme: light; } /* paper stays white */
+input, select, textarea { color-scheme: dark; }
+select, input:not([type=color]):not([type=range]):not([type=checkbox]) { background-color: var(--panel-2); color: var(--text); }
